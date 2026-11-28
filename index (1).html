@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publisher Quality Workspace — Concept Demo</title>
+<style>
+:root{--navy:#132b45;--blue:#2463a6;--teal:#0f766e;--bg:#f3f6fa;--ink:#1d2939;--muted:#667085;--line:#e3e9f0;--red:#b42318;--amber:#a15c07;--green:#087443}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+header{background:linear-gradient(115deg,#10263e,#1d4c76);color:white;padding:22px max(22px,calc((100vw - 1180px)/2))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:750;letter-spacing:.2px;font-size:17px}.pill{border:1px solid #8fb4d4;border-radius:99px;padding:5px 10px;font-size:11px;color:#eaf4ff}
+h1{font-size:27px;line-height:1.2;margin:28px 0 7px}.sub{color:#d4e2ef;max-width:760px;margin:0}
+main{max-width:1180px;margin:22px auto;padding:0 20px 40px}.notice{background:#fff8e8;border:1px solid #f1d49a;border-radius:10px;padding:11px 14px;color:#754b08;font-size:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #1b35500a}
+.kpi-label{font-size:12px;color:var(--muted)}.kpi{font-size:27px;font-weight:750;letter-spacing:-.6px;margin:4px 0}.kpi-note{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.section-title{font-weight:700;font-size:15px;margin:0 0 12px}
+.barrow{display:grid;grid-template-columns:120px 1fr 55px;gap:10px;align-items:center;font-size:12px;margin:12px 0}.bar{height:9px;background:#edf1f5;border-radius:9px;overflow:hidden}.fill{height:100%;background:#3279b8;border-radius:9px}.fill.warn{background:#d08b25}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#eef4fa;color:#36536d}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 12px}.controls input,.controls select{border:1px solid #d4dce5;background:white;border-radius:8px;padding:9px 11px;font:inherit;font-size:12px}
+.controls input{flex:1;min-width:220px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#667085;font-weight:600;background:#f8fafc;padding:10px;border-bottom:1px solid var(--line)}td{padding:11px 10px;border-bottom:1px solid #edf0f4;vertical-align:top}
+.status{display:inline-block;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:650}.bad{background:#fff0ef;color:var(--red)}.review{background:#fff6e7;color:var(--amber)}.good{background:#eaf7ef;color:var(--green)}
+.small{font-size:11px;color:var(--muted)}.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:9px 12px;font-weight:650;cursor:pointer}.btn:hover{filter:brightness(.94)}.detail{display:none;margin-top:10px;background:#f6f9fc;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:12px}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 26px;color:#758195;font-size:11px}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:480px){h1{font-size:22px}.kpis{grid-template-columns:1fr 1fr}.barrow{grid-template-columns:92px 1fr 45px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">NORTHSTAR <span style="font-weight:400;color:#b9d1e5">/ DATA QUALITY</span></div><div class="pill">CONCEPT DEMONSTRATION · NOT A LIVE SERVICE</div></div>
+<h1>Publisher Quality Workspace</h1><p class="sub">A proposed workflow to help public-sector data publishers monitor resource availability, improve metadata and resolve catalogue issues with confidence.</p></header>
+<main>
+<div class="notice"><b>Evidence &amp; scope:</b> Aggregate figures below are reported by the National Data Library on 12 November 2026. The example records in the work queue are illustrative UI samples, not live findings about named datasets.</div>
+<div class="kpis">
+<div class="card"><div class="kpi-label">Links checked (June 2026)</div><div class="kpi">250,260</div><div class="kpi-note">Across 51,203 datasets</div></div>
+<div class="card"><div class="kpi-label">Possible errors detected</div><div class="kpi">89,217</div><div class="kpi-note">45,681 higher-confidence · 43,536 need review</div></div>
+<div class="card"><div class="kpi-label">Broken links after remediation</div><div class="kpi">~7%</div><div class="kpi-note">Down from more than 30%</div></div>
+<div class="card"><div class="kpi-label">Listings published via harvesters</div><div class="kpi">~80%</div><div class="kpi-note">Metadata accuracy is a stated improvement area</div></div>
+</div>
+<div class="grid">
+<section class="card"><h2 class="section-title">Reported link-check findings</h2>
+<div class="barrow"><span>High confidence</span><div class="bar"><div class="fill" style="width:51.2%"></div></div><b>45,681</b></div>
+<div class="barrow"><span>Needs review</span><div class="bar"><div class="fill warn" style="width:48.8%"></div></div><b>43,536</b></div>
+<p class="small">The source distinguishes hard failures (for example 404/410, DNS or connection failures) from ambiguous responses (for example 403, timeouts, 400, 500 or 429). These categories should not be treated as equally conclusive.</p></section>
+<section class="card"><h2 class="section-title">Proposed workflow</h2>
+<div class="tags"><span class="tag">1 · Validate resource</span><span class="tag">2 · Check metadata</span><span class="tag">3 · Triage confidence</span><span class="tag">4 · Assign publisher</span><span class="tag">5 · Verify resolution</span></div>
+<p class="small" style="margin-top:13px">Design principle: automate repeatable checks, preserve human review for ambiguous failures, and keep an auditable resolution history.</p></section>
+</div>
+<section class="card" style="margin-top:14px">
+<h2 class="section-title">Publisher issue queue <span class="small" style="font-weight:400">· illustrative records</span></h2>
+<div class="controls"><input id="q" placeholder="Search dataset, publisher or issue…" aria-label="Search issue queue"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="confirmed">Confirmed failure</option><option value="review">Needs review</option><option value="resolved">Resolved</option></select><button class="btn" onclick="resetFilters()">Reset</button></div>
+<div class="table-wrap"><table><thead><tr><th>Dataset / record</th><th>Publisher</th><th>Check result</th><th>Status</th><th>Next action</th></tr></thead><tbody id="rows">
+<tr data-status="confirmed"><td><b>Public transport stops — sample record</b><div class="small">CSV resource · metadata example</div></td><td>Local transport authority</td><td>HTTP 404</td><td><span class="status bad">Confirmed failure</span></td><td>Ask publisher to update resource URL</td></tr>
+<tr data-status="review"><td><b>Local air quality readings — sample record</b><div class="small">API resource · metadata example</div></td><td>Environment department</td><td>HTTP 403</td><td><span class="status review">Needs review</span></td><td>Retry with browser; check access policy</td></tr>
+<tr data-status="review"><td><b>School capacity statistics — sample record</b><div class="small">XLSX resource · metadata example</div></td><td>Education authority</td><td>Update date missing</td><td><span class="status review">Needs review</span></td><td>Confirm source date and harvesting timestamp</td></tr>
+<tr data-status="resolved"><td><b>Public spending summary — sample record</b><div class="small">CSV resource · metadata example</div></td><td>Finance department</td><td>HTTP 200 · metadata checked</td><td><span class="status good">Resolved</span></td><td>Retain validation history</td></tr>
+</tbody></table></div>
+<div id="empty" class="small" style="display:none;padding:16px">No matching records.</div>
+<button class="btn" style="margin-top:13px" onclick="toggleDetail()">View proposed technical controls</button>
+<div class="detail" id="detail"><b>Suggested controls</b><ul><li>Scheduled URL checks with retry/backoff and rate-limit awareness.</li><li>Separate 404/410 and DNS failures from 403, 429 and timeout cases.</li><li>Validate required metadata fields, formats, licence and publisher identity.</li><li>Store source update date, harvest timestamp and validation timestamp separately.</li><li>Provide publisher ownership, issue status, evidence and resolution history.</li><li>Design for keyboard access and screen readers; test against WCAG criteria.</li></ul></div>
+</section>
+<section class="card" style="margin-top:14px"><h2 class="section-title">Why this matters</h2><p style="margin:0">A catalogue is only useful when people can discover a dataset, understand its provenance and access a working resource. The proposed workspace focuses on the operational layer between catalogue-wide detection and publisher-side resolution.</p><p class="small" style="margin:9px 0 0">This prototype is a static front-end concept. It does not connect to the National Data Library API, run live link checks or change public records.</p></section>
+</main>
+<footer>Sources: National Data Library update (12 Nov 2026) · data.gov.uk roadmap (Oct 2026) · official API documentation. Prepared as an independent portfolio exercise by Tamires Wendt.</footer>
+<script>
+const q=document.getElementById('q'), f=document.getElementById('filter'), rows=[...document.querySelectorAll('#rows tr')];
+function apply(){let term=q.value.toLowerCase(),status=f.value,shown=0;rows.forEach(r=>{let ok=(status==='all'||r.dataset.status===status)&&r.innerText.toLowerCase().includes(term);r.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+q.addEventListener('input',apply);f.addEventListener('change',apply);
+function resetFilters(){q.value='';f.value='all';apply()}
+function toggleDetail(){let d=document.getElementById('detail');d.style.display=d.style.display==='block'?'none':'block'}
+</script></body></html>
